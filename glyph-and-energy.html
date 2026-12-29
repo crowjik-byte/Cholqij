@@ -1345,7 +1345,11 @@ CHOLQIJ_ORDER.forEach((key) => {
   jump.appendChild(opt);
 });
 
+// These signs have been rewritten and now have their own pages.
+const OWN_PAGE = ['kame','toj'];
+
 function show(key){
+  if (OWN_PAGE.includes(key)){ location.replace(`${key}.html`); return; }
   document.querySelectorAll('.sign-block').forEach(b => b.classList.remove('active'));
   const el = document.getElementById(key);
   if (el){ el.classList.add('active'); jump.value = key; }
@@ -1355,8 +1359,8 @@ const initial = (location.hash || '#ajpu').slice(1);
 show(SIGNS[initial] ? initial : 'ajpu');
 
 jump.addEventListener('change', () => {
-  location.hash = jump.value;
-  show(jump.value);
+  if (OWN_PAGE.includes(jump.value)) location.href = `${jump.value}.html`;
+  else location.hash = jump.value;
 });
 window.addEventListener('hashchange', () => show(location.hash.slice(1)));
 </script>

@@ -1,0 +1,36 @@
+  :root{ --stone:#e9e0c9; --dim:#b7ab8c; --teal:#8fb8b3; --gold:#c9a227; --line:#2f2a20; }
+  *{ box-sizing:border-box; }
+  body{ margin:0 auto; background:#0b0a08; color:var(--stone); font-family:Georgia,'Times New Roman',serif;
+        max-width:680px; padding:18px 18px 64px; line-height:1.6; font-size:16px; }
+  a{ color:var(--teal); }
+  a:focus-visible, summary:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
+  nav{ font-size:14px; display:flex; flex-wrap:wrap; gap:6px 18px; padding-bottom:14px; border-bottom:1px solid var(--line); }
+  nav a{ text-decoration:none; padding:4px 0; }
+  header{ display:flex; gap:20px; align-items:center; margin:26px 0 18px; }
+  header svg{ width:112px; flex:0 0 auto; }
+  h1{ font-size:32px; line-height:1.1; margin:0 0 4px; }
+  .meaning{ color:var(--teal); font-style:italic; margin:0 0 6px; }
+  .names{ color:var(--dim); font-size:14px; margin:0; }
+  h2{ font-size:21px; color:var(--gold); margin:38px 0 8px; font-weight:600; }
+  h3{ font-size:16px; margin:20px 0 4px; }
+  p{ margin:0 0 12px; }
+  ul{ margin:0 0 12px; padding-left:20px; } li{ margin:0 0 8px; }
+  details{ border-top:1px solid var(--line); } details:last-of-type{ border-bottom:1px solid var(--line); }
+  summary{ cursor:pointer; padding:12px 0; color:var(--gold); }
+  .inner{ padding:0 0 8px; }
+  .tag{ display:inline-block; font-size:12px; line-height:1.4; border:1px solid; border-radius:4px; padding:1px 7px; margin:0 6px 4px 0; white-space:nowrap; }
+  .day{ color:#d9b64a; } .sch{ color:#8fb8b3; } .ref{ color:#d39a7c; } .link{ color:var(--dim); }
+  .key{ font-size:14px; color:var(--dim); }
+  .tablewrap{ overflow-x:auto; }
+  table{ border-collapse:collapse; width:100%; font-size:15px; margin:4px 0 14px; }
+  th,td{ text-align:left; vertical-align:top; padding:8px 12px 8px 0; border-bottom:1px solid var(--line); }
+  th{ color:var(--dim); font-weight:normal; font-size:14px; }
+  .cross{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; max-width:380px; margin:12px auto 14px; text-align:center; }
+  .cross div{ border:1px solid var(--line); border-radius:6px; padding:8px 4px; }
+  .cross small{ display:block; color:var(--dim); font-size:13px; }
+  .cross .c{ grid-column:2; } .cross .me{ border-color:var(--gold); }
+  sup a{ text-decoration:none; font-size:11px; padding:0 1px; }
+  ol.notes{ font-size:14px; color:var(--dim); padding-left:24px; } ol.notes li{ margin-bottom:6px; }
+  .today{ border:1px solid var(--gold); border-radius:8px; padding:14px 16px; margin:0 0 18px; }
+  .today p{ margin:0; } .today .big{ font-size:22px; margin-bottom:4px; }
+  tr.now td{ color:var(--gold); }

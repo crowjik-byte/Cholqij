@@ -6,6 +6,13 @@
 
 ---
 
+## 2026-12-29 — Claude chat — First rewritten sign pages and the solar calendar
+- New `kame.html` and `toj.html`, replacing those entries in `glyph-and-energy.html`. New `solar-calendar.html`, linked from the solar date on the front page.
+- `cholqij.js` now holds the calendar arithmetic for all pages; `page.css` holds the shared style.
+- `index.html`: the direction is labeled as one of several schemes, explained at `solar-calendar.html#directions`.
+
+---
+
 ## 2026-12-29 — Claude chat — Corrections to the live pages
 - `index.html`: the solar date now follows the highland count (0 Nab'e Mam on the year bearer's day), 40 days ahead of the Classic count used before. Checked against MayaTecum, The Four Pillars and van den Akker (2018). `cholqij.html` now redirects to `index.html`.
 - `glyph-and-energy.html`: corrected Kej (four names, deer-head origin of the glyph), Toj (water and jade), Tz'i' (shared calendar), Iq' ("hurricane"), Aj (five-sign cycle), Imox (fieldwork dates, "month Imix"), Tijax (footnotes), and the description of Barnhart's thesis. Added a corrections note.
