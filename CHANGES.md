@@ -6,6 +6,14 @@
 
 ---
 
+## 2026-12-29 — Claude chat — Fire ceremony, Jungian writing and Sources rewritten
+- The three older pages now use the same format and tone as the day pages. File names are unchanged; two have new titles.
+- `fire-ritual.html`: the New Fire material now rests on Helmke, Nielsen and Rivera (2023) and the Classic material on Nájera (2019). The 1426 Great Shield Dance date is marked as unchecked.
+- `jungian-analysts.html`: added Rubinstein (2000), Maud Oakes, and questions to bring to a Jungian reading.
+- `sources.html`: shorter, says how each source was read, and puts Maya authors first among those still needed.
+
+---
+
 ## 2026-12-29 — Claude chat — All twenty signs rewritten
 - One page per sign, replacing `glyph-and-energy.html`, which now redirects (old `#sign` links still work). Q'anil, Tz'ikin and Ajmaq are covered for the first time.
 - New `day-signs.html` (index and how to read the pages) and `cross.html` (a birth date's cross, with the counting shown).
