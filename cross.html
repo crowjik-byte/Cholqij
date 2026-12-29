@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your cross — Cholq'ij</title>
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<nav aria-label="Site">
+  <a href="index.html">Today</a>
+  <a href="day-signs.html">Day signs</a>
+  <a href="cross.html">Your cross</a>
+  <a href="solar-calendar.html">Solar calendar</a>
+  <a href="fire-ritual.html">Fire ritual</a>
+  <a href="jungian-analysts.html">Jungian analysts</a>
+  <a href="sources.html">Sources</a>
+</nav>
+
+<h1 style="margin-top:26px">Your cross</h1>
+<p class="meaning">five days counted from a birth date</p>
+<p>Some daykeepers read a birth date as a cross of five signs. This page works it out and shows the counting.</p>
+<p><label for="bd">Birth date</label><br><input type="date" id="bd"></p>
+<div class="cross" role="group" aria-label="Cross for the chosen date" aria-live="polite">
+  <div class="c"><small>Destiny</small><a id="des"></a></div>
+  <div style="grid-column:1"><small>Left hand</small><a id="lef"></a></div><div class="me"><small>Principal</small><a id="pri"></a></div><div><small>Right hand</small><a id="rig"></a></div>
+  <div class="c"><small>Conception</small><a id="con"></a></div>
+</div>
+<div class="tablewrap"><table id="work"></table></div>
+<p>The date you choose stays in your browser. It isn't sent or saved anywhere.</p>
+
+<h2>What the counting means</h2>
+<ul>
+  <li><strong>It is arithmetic.</strong> Conception is 8 days before the birth day and destiny 8 days after. The hands are 6 days to either side. Everyone born on the same sign has the same five signs.</li>
+  <li><strong>The numbers.</strong> We give numbers for the principal, conception and destiny days. For the hands we give only the signs, because we haven't confirmed how different teachers number them.</li>
+  <li><strong>Teachers differ.</strong> Not every daykeeper uses a cross, and those who do may name or read the places differently. This layout matches the one used by MayaTecum and other websites we compared.</li>
+  <li><strong>Near midnight.</strong> This page changes the day at midnight. In Momostenango, an important day is felt to begin arriving earlier and to fade afterward. If you were born late in the evening, look at the next day too.<sup><a href="#n1">1</a></sup></li>
+</ul>
+<p>For what the signs mean, see <a href="day-signs.html">the day signs</a>. For a reading, go to a daykeeper.</p>
+
+<h2>Sources</h2>
+<ol class="notes">
+  <li id="n1">Paul van den Akker, <a href="https://scholarlypublications.universiteitleiden.nl/handle/1887/61632"><em>Time, History and Ritual in a K'iche' Community</em></a> (Leiden, 2018), p. 80.</li>
+</ol>
+<script src="cholqij.js"></script>
+<script>
+(() => {
+  const el = id => document.getElementById(id), S = Cholqij.SIGNS;
+  const bd = el('bd');
+  const put = (id, sign, number) => {
+    el(id).textContent = (number ? number + ' ' : '') + S[sign];
+    el(id).href = Cholqij.slug(S[sign]) + '.html';
+  };
+  function draw(){
+    if (!bd.value) return;
+    const [y, m, d] = bd.value.split('-').map(Number);
+    const date = new Date(y, m - 1, d); date.setFullYear(y);
+    const i = Cholqij.info(date), at = k => Cholqij.atCount(i.d + k);
+    put('pri', i.sign, i.number);
+    put('con', at(-8).sign, at(-8).number); put('des', at(8).sign, at(8).number);
+    put('lef', at(6).sign); put('rig', at(-6).sign);
+    const fmt = k => new Date(y, m - 1, d + k).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' });
+    const row = (n, k, t) => `<tr><td>${n}</td><td>${k > 0 ? '+' : k < 0 ? '\u2212' : ''}${Math.abs(k)}</td><td>${fmt(k)}</td><td>${t}</td></tr>`;
+    const nm = k => at(k).number + ' ' + S[at(k).sign];
+    el('work').innerHTML = '<tr><th scope="col">Place</th><th scope="col">Days</th><th scope="col">Date counted to</th><th scope="col">Day</th></tr>'
+      + row('Conception', -8, nm(-8)) + row('Right hand', -6, S[at(-6).sign]) + row('Principal', 0, nm(0))
+      + row('Left hand', 6, S[at(6).sign]) + row('Destiny', 8, nm(8));
+  }
+  const n = new Date();
+  bd.value = [n.getFullYear(), String(n.getMonth() + 1).padStart(2, '0'), String(n.getDate()).padStart(2, '0')].join('-');
+  bd.addEventListener('change', draw); draw();
+})();
+</script>
+</body>
+</html>

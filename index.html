@@ -149,7 +149,9 @@
 </div>
 
 <div class="links-row">
-  <a href="glyph-and-energy.html" id="glyphInfoLink">Glyph &amp; energy notes &rarr;</a>
+  <a href="day-signs.html" id="glyphInfoLink">Glyph &amp; energy notes &rarr;</a>
+  <a href="day-signs.html">All twenty day signs &rarr;</a>
+  <a href="cross.html">Your cross, from a birth date &rarr;</a>
   <a href="solar-calendar.html">The solar calendar &rarr;</a>
   <a href="fire-ritual.html">Fire ritual &rarr;</a>
   <a href="jungian-analysts.html">Jungian analysts on Maya myth &rarr;</a>
@@ -168,18 +170,18 @@ const T = 'var(--teal)';    // small teal accents
 // Recognizable single-line medallion icons, original artwork, one per nawal.
 // viewBox 0 0 120 120, centered on (60,60).
 const DAYS = [
-  { ki:"Imox", mean:"primal waters, the unconscious deep", verified:true,
+  { ki:"Imox", mean:"water, dreams, the unsettled mind", verified:true,
     svg:`<path d="M44 32 Q50 26 60 28 Q72 30 76 38 Q66 44 56 42 Q48 40 44 32 Z" stroke="${S}" fill="none"/>
          <path d="M51 32 Q49 38 53 43 M58 30 Q57 36 60 43 M65 33 Q65 38 67 43" stroke="${S}" fill="none"/>
          <circle cx="43" cy="52" r="2" fill="${A}"/><circle cx="51" cy="55" r="2" fill="${A}"/><circle cx="60" cy="56" r="2" fill="${A}"/><circle cx="69" cy="55" r="2" fill="${A}"/><circle cx="77" cy="52" r="2" fill="${A}"/>
          <path d="M42 64 L38 82 M50 62 L48 84 M62 62 L62 86 M72 64 L76 82" stroke="${S}" stroke-width="2" fill="none"/>` },
 
-  { ki:"Iq'", mean:"wind, breath, the carried word", verified:true,
+  { ki:"Iq'", mean:"wind, breath, the spirit of a person", verified:true,
     svg:`<path d="M60 46 L60 86 M40 46 L80 46" stroke="${S}" stroke-width="7"/>
          <path d="M30 58 Q36 50 30 42" stroke="${A}" fill="none" stroke-width="2.4"/>
          <path d="M90 70 Q84 78 90 86" stroke="${A}" fill="none" stroke-width="2.4"/>` },
 
-  { ki:"Aq'ab'al", mean:"dawn, the dark before light", verified:true,
+  { ki:"Aq'ab'al", mean:"dawn, night turning into day", verified:true,
     svg:`<ellipse cx="44" cy="46" rx="10" ry="13" stroke="${S}" fill="none" transform="rotate(-18 44 46)"/>
          <ellipse cx="76" cy="46" rx="10" ry="13" stroke="${S}" fill="none" transform="rotate(18 76 46)"/>
          <path d="M38 38 L50 54 M42 34 L54 50 M36 44 L46 58" stroke="${S}" stroke-width="1.4" opacity=".8"/>
@@ -187,7 +189,7 @@ const DAYS = [
          <path d="M54 32 Q47 45 51 58 M66 32 Q73 45 69 58" stroke="${S}" fill="none"/>
          <circle cx="52" cy="66" r="2" fill="${A}"/><circle cx="60" cy="66" r="2" fill="${A}"/><circle cx="68" cy="66" r="2" fill="${A}"/>` },
 
-  { ki:"K'at", mean:"the net, gathering and untangling", verified:true,
+  { ki:"K'at", mean:"the net, tangling and untangling", verified:true,
     svg:`<ellipse cx="60" cy="40" rx="8" ry="6" stroke="${S}" fill="none"/>
          <path d="M55 36 L55 44 M60 35 L60 45 M65 36 L65 44" stroke="${S}" stroke-width="1.4"/>
          <path d="M53 45 Q42 50 43 62 Q44 72 52 77" stroke="${S}" fill="none"/>
@@ -195,7 +197,7 @@ const DAYS = [
          <path d="M52 77 L68 77 L64 84 L56 84 Z" stroke="${S}" fill="none"/>
          <path d="M56 77 L56 84 M60 77 L60 84 M64 77 L64 84" stroke="${A}" stroke-width="1.4"/>` },
 
-  { ki:"Kan", mean:"the serpent, vital wisdom", verified:true,
+  { ki:"Kan", mean:"the serpent, justice, strength", verified:true,
     svg:`<path d="M40 42 Q55 32 72 40 Q64 50 48 50 Q40 47 40 42 Z" stroke="${S}" fill="none"/>
          <circle cx="56" cy="42" r="2.5" fill="${A}"/>
          <circle cx="44" cy="34" r="1.6" fill="${S}"/><circle cx="48" cy="30" r="1.6" fill="${S}"/><circle cx="52" cy="32" r="1.6" fill="${S}"/>
@@ -203,28 +205,28 @@ const DAYS = [
          <path d="M40 50 Q34 58 40 64 Q46 70 40 76 Q36 80 42 84" stroke="${S}" fill="none"/>
          <path d="M48 52 Q44 60 50 66 Q56 72 50 78" stroke="${S}" fill="none" opacity=".7"/>` },
 
-  { ki:"Kame", mean:"death, ancestors, transformation", verified:true,
+  { ki:"Kame", mean:"death, the ancestors, forgiveness", verified:true,
     svg:`<circle cx="60" cy="46" r="9" stroke="${S}" fill="none"/>
          <circle cx="52" cy="34" r="1.8" fill="${S}"/><circle cx="60" cy="31" r="1.8" fill="${S}"/><circle cx="68" cy="34" r="1.8" fill="${S}"/>
          <path d="M38 50 L46 44 M40 56 L48 50 M42 62 L50 56" stroke="${S}" stroke-width="1.4" opacity=".7"/>
          <path d="M82 50 L74 44 M80 56 L72 50 M78 62 L70 56" stroke="${S}" stroke-width="1.4" opacity=".7"/>
          <path d="M42 74 L48 82 L54 74 L60 82 L66 74 L72 82 L78 74" stroke="${A}" fill="none" stroke-width="2"/>` },
 
-  { ki:"Kej", mean:"the deer, the four roads", verified:true,
+  { ki:"Kej", mean:"the deer, authority, the four corners", verified:true,
     svg:`<path d="M46 34 Q40 40 42 48 Q44 56 52 58 Q62 60 68 54 Q74 48 70 40 Q66 32 56 32 Q50 32 46 34 Z" stroke="${S}" fill="none"/>
          <path d="M52 42 Q56 40 58 44 Q60 48 56 50 Q52 52 52 46" stroke="${S}" fill="none" stroke-width="1.6"/>
          <circle cx="58" cy="68" r="3" stroke="${S}" fill="none"/>` },
 
-  { ki:"Q'anil", mean:"seed, ripeness and abundance",
+  { ki:"Q'anil", mean:"seed, ripeness, the maize field",
     svg:`<ellipse cx="60" cy="66" rx="12" ry="16" stroke="${A}" fill="none"/>
          <path d="M60 50 Q54 34 40 30 M60 50 Q66 34 80 30" stroke="${S}" fill="none"/>
          <path d="M40 30 Q46 32 46 38 M80 30 Q74 32 74 38" stroke="${S}" fill="none"/>` },
 
-  { ki:"Toj", mean:"offering, balance restored by payment",
+  { ki:"Toj", mean:"payment, offering, the sacred fire",
     svg:`<path d="M42 68 Q42 84 60 86 Q78 84 78 68 Z" stroke="${A}" fill="none"/>
          <path d="M60 68 Q54 54 60 46 Q66 38 60 28 M60 46 Q68 42 70 32 M60 46 Q52 42 50 34" stroke="${S}" fill="none"/>` },
 
-  { ki:"Tz'i'", mean:"the dog, loyalty and law", verified:true,
+  { ki:"Tz'i'", mean:"the dog, law, loyalty and temptation", verified:true,
     svg:`<path d="M40 56 Q36 50 40 46 Q38 40 44 38 Q46 34 52 35 Q58 30 66 32 Q76 32 80 40 Q84 46 80 52 Q82 58 76 62 Q72 68 64 68 Q56 68 50 62 Q44 60 40 56 Z" stroke="${S}" fill="none"/>
          <circle cx="60" cy="44" r="3" stroke="${S}" fill="none"/><circle cx="60" cy="44" r="1" fill="${A}"/>
          <path d="M40 46 L44 44 M39 51 L44 50 M41 56 L46 56" stroke="${S}" stroke-width="1.6"/>
@@ -232,7 +234,7 @@ const DAYS = [
          <path d="M70 34 Q76 32 78 37 Q79 42 74 42 Q70 41 70 37 Z" stroke="${S}" fill="none"/>
          <circle cx="73" cy="36" r="1" fill="${S}"/><circle cx="75" cy="38" r="1" fill="${S}"/>` },
 
-  { ki:"B'atz'", mean:"thread of time, art and creation", verified:true,
+  { ki:"B'atz'", mean:"thread, weaving, the monkey, beginnings", verified:true,
     svg:`<ellipse cx="60" cy="38" rx="7" ry="5" stroke="${S}" fill="none"/>
          <path d="M50 46 Q40 52 42 62 Q44 70 52 74 Q58 76 60 70" stroke="${S}" fill="none"/>
          <path d="M70 46 Q80 52 78 62 Q76 70 68 74 Q62 76 60 70" stroke="${S}" fill="none"/>
@@ -240,34 +242,34 @@ const DAYS = [
          <path d="M76 56 Q72 50 66 54 Q62 58 68 64 Q74 66 76 56 Z" stroke="${A}" fill="none"/>
          <path d="M56 70 Q60 78 64 70" stroke="${S}" fill="none"/>` },
 
-  { ki:"E", mean:"the road, one's own path",
+  { ki:"E", mean:"the road, the tooth, a good journey",
     svg:`<path d="M44 88 Q52 60 60 30 Q68 60 76 88" stroke="${A}" fill="none"/>
          <path d="M50 74 L54 78 M66 74 L62 78" stroke="${S}"/>
          <path d="M52 56 L56 60 M64 56 L60 60" stroke="${S}"/>` },
 
-  { ki:"Aj", mean:"the reed, home and family",
+  { ki:"Aj", mean:"young maize, cane, the household",
     svg:`<path d="M44 34 L44 86 M52 30 L52 86 M60 28 L60 86 M68 30 L68 86 M76 34 L76 86" stroke="${S}" stroke-width="2.6"/>
          <path d="M40 50 Q60 44 80 50 L80 58 Q60 52 40 58 Z" fill="${A}" stroke="none"/>` },
 
-  { ki:"I'x", mean:"the jaguar, earth power",
+  { ki:"I'x", mean:"the jaguar, the earth, the altar",
     svg:`<path d="M60 32 Q40 32 36 52 Q34 70 48 82 L48 74 Q42 68 44 56 Q46 40 60 40 Q74 40 76 56 Q78 68 72 74 L72 82 Q86 70 84 52 Q80 32 60 32 Z" stroke="${A}" fill="none"/>
          <circle cx="50" cy="54" r="2.4" fill="${S}"/><circle cx="70" cy="54" r="2.4" fill="${S}"/>
          <path d="M56 64 Q60 68 64 64" stroke="${S}" fill="none"/>
          <path d="M30 58 L42 60 M90 58 L78 60 M32 68 L43 66 M88 68 L77 66" stroke="${T}" stroke-width="1.4"/>` },
 
-  { ki:"Tz'ikin", mean:"the bird, messages and abundance",
+  { ki:"Tz'ikin", mean:"the bird, vision, good fortune",
     svg:`<path d="M60 62 Q38 42 22 48 Q40 54 54 66" stroke="${A}" fill="none"/>
          <path d="M60 62 Q82 42 98 48 Q80 54 66 66" stroke="${A}" fill="none"/>
          <path d="M60 62 Q56 72 60 84 Q64 72 60 62" stroke="${S}" fill="none"/>
          <circle cx="60" cy="60" r="3" fill="${S}"/>` },
 
-  { ki:"Ajmaq", mean:"forgiveness and ancestral memory",
+  { ki:"Ajmaq", mean:"fault and pardon, the ancestors",
     svg:`<path d="M60 30 Q40 32 38 52 Q36 70 60 84 Q84 70 82 52 Q80 32 60 30 Z" stroke="${A}" fill="none"/>
          <circle cx="50" cy="52" r="9" stroke="${S}" fill="none"/><circle cx="70" cy="52" r="9" stroke="${S}" fill="none"/>
          <circle cx="50" cy="52" r="2.4" fill="${S}"/><circle cx="70" cy="52" r="2.4" fill="${S}"/>
          <path d="M54 68 L66 68 L60 76 Z" stroke="${S}" fill="none"/>` },
 
-  { ki:"No'j", mean:"thought, knowledge and wisdom", verified:true,
+  { ki:"No'j", mean:"thought, knowledge, good judgment", verified:true,
     svg:`<circle cx="74" cy="72" r="8" stroke="${A}" fill="none"/>
          <circle cx="74" cy="72" r="2.4" fill="${A}"/>
          <circle cx="30" cy="34" r="6" stroke="${A}" fill="none"/>
@@ -275,12 +277,12 @@ const DAYS = [
          <path d="M48 80 Q44 70 52 64 Q60 58 54 50 Q50 44 56 38 Q62 33 58 46" stroke="${S}" fill="none"/>
          <path d="M52 46 L57 46 M54 40 L59 41" stroke="${S}" stroke-width="2" opacity=".6"/>` },
 
-  { ki:"Tijax", mean:"the obsidian blade, cutting to heal", verified:true,
+  { ki:"Tijax", mean:"the flint blade, cutting and healing", verified:true,
     svg:`<path d="M40 60 Q46 46 60 48 Q74 46 80 60 Q74 54 68 58 Q64 52 60 58 Q56 52 52 58 Q46 54 40 60 Z" stroke="${S}" fill="none"/>
          <path d="M40 60 Q46 74 60 72 Q74 74 80 60 Q74 66 68 62 Q64 68 60 62 Q56 68 52 62 Q46 66 40 60 Z" stroke="${S}" fill="none"/>
          <circle cx="60" cy="60" r="2" fill="${A}"/>` },
 
-  { ki:"Kawoq", mean:"the storm, community and hearth", verified:true,
+  { ki:"Kawoq", mean:"storm, women and midwives, the staff", verified:true,
     svg:`<circle cx="32" cy="30" r="4.5" fill="none" stroke="${S}"/><circle cx="40" cy="30" r="4.5" fill="none" stroke="${S}"/><circle cx="48" cy="30" r="4.5" fill="none" stroke="${S}"/>
          <circle cx="36" cy="38" r="4.5" fill="none" stroke="${S}"/><circle cx="44" cy="38" r="4.5" fill="none" stroke="${S}"/>
          <circle cx="40" cy="46" r="4.5" fill="none" stroke="${S}"/>
@@ -290,7 +292,7 @@ const DAYS = [
          <path d="M91 61 L109 75 M91 68 L109 68 M94 75 L112 61 M91 74 L103 79 M97 58 L109 63" stroke="${A}" stroke-width="1.6" opacity=".8"/>
          <g stroke="${A}" stroke-width="2">${Array.from({length:12}).map((_,i)=>{const a=i*Math.PI/6,x1=100+16*Math.cos(a),y1=68+16*Math.sin(a),x2=100+18.5*Math.cos(a),y2=68+18.5*Math.sin(a);return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`;}).join('')}</g>` },
 
-  { ki:"Ajpu", mean:"the sun, mastery and light", verified:true,
+  { ki:"Ajpu", mean:"the sun, the hunter, the ancestors", verified:true,
     svg:`<circle cx="48" cy="50" r="6.5" stroke="${S}" fill="none"/><circle cx="48" cy="50" r="2" fill="${A}"/>
          <circle cx="72" cy="50" r="6.5" stroke="${S}" fill="none"/><circle cx="72" cy="50" r="2" fill="${A}"/>
          <path d="M56 50 L64 50 L60 64 Z" stroke="${S}" fill="none"/>
@@ -299,8 +301,6 @@ const DAYS = [
 ];
 
 const mod = Cholqij.mod;
-// Signs that already have their own page; the rest still open in the older notes.
-const OWN_PAGE = ['kame','toj'];
 
 const now = new Date();
 
@@ -374,7 +374,7 @@ document.getElementById('longcount').textContent = info.longCount;
 
 const slug = Cholqij.slug(day.ki);
 const link = document.getElementById('glyphInfoLink');
-link.href = OWN_PAGE.includes(slug) ? `${slug}.html` : `glyph-and-energy.html#${slug}`;
+link.href = `${slug}.html`;
 link.textContent = `About ${day.ki} \u2192`;
 }
 

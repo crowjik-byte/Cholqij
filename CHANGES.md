@@ -6,6 +6,14 @@
 
 ---
 
+## 2026-12-29 — Claude chat — All twenty signs rewritten
+- One page per sign, replacing `glyph-and-energy.html`, which now redirects (old `#sign` links still work). Q'anil, Tz'ikin and Ajmaq are covered for the first time.
+- New `day-signs.html` (index and how to read the pages) and `cross.html` (a birth date's cross, with the counting shown).
+- The same menu on every page except the front card. The front card's short meanings match the sign pages.
+- Not yet revised: `fire-ritual.html`, `jungian-analysts.html`, `sources.html` keep their older text.
+
+---
+
 ## 2026-12-29 — Claude chat — First rewritten sign pages and the solar calendar
 - New `kame.html` and `toj.html`, replacing those entries in `glyph-and-energy.html`. New `solar-calendar.html`, linked from the solar date on the front page.
 - `cholqij.js` now holds the calendar arithmetic for all pages; `page.css` holds the shared style.
