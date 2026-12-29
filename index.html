@@ -318,8 +318,10 @@ const KICHE_MONTHS = [
   "Nab'e Si'j", "Ukab' Si'j", "Rox Si'j", "Che'", "Tekexepoal",
   "Tz'ib'a Pop", "Saq", "Ch'ab'", "Tz'api Q'ij",
 ];
-const haabDoy = mod(348 + d, 365); // correlation date (d=0) = 8 Kumk'u = day 348
-const haabMonthIdx = Math.floor(haabDoy / 20); // 18 = Wayeb
+// The highland year begins 40 days before the Classic 0 Pop, so 0 Nab'e Mam falls on
+// the year bearer's day (18 Feb 2026 = 1 Kej). In the Classic count, d=0 is 8 Kumk'u = day 348.
+const haabDoy = mod(348 + 40 + d, 365);
+const haabMonthIdx = Math.floor(haabDoy / 20); // 18 = the five closing days
 const haabDay = haabDoy % 20;
 const haabMonthName = KICHE_MONTHS[haabMonthIdx];
 const kinOfCycle = mod(d, 260) + 1;
