@@ -6,6 +6,12 @@
 
 ---
 
+## 2026-12-30 — Claude chat — All twenty glyph drawings redone in Classic forms
+- New simplified drawings on the front card, `day-signs.html` and every sign page, checked against Stuart's articles, Morley (1915) and the chart in Boot (2003). Kan, Kame, Tz'i', Tz'ikin and B'atz' use short Classic forms.
+- Each sign page has an "Our drawing" line with its source. `noj.html` now follows Stuart's Caban article. `sources.html` lists Morley and Boot.
+
+---
+
 ## 2026-12-30 — Claude chat — New Toj drawing
 - Replaced the invented bowl and flame with our own simplified drawing of the later Classic sign, after the examples in David Stuart's "Day Sign Notes: Muluc / Toj" (2026). Changed on the front card, `toj.html` and `day-signs.html`.
 - Restored styles missing from `page.css` since 2026-12-29: the day-sign list, the previous/next links and the birth-date box.
