@@ -34,3 +34,12 @@
   .today{ border:1px solid var(--gold); border-radius:8px; padding:14px 16px; margin:0 0 18px; }
   .today p{ margin:0; } .today .big{ font-size:22px; margin-bottom:4px; }
   tr.now td{ color:var(--gold); }
+  .signs{ list-style:none; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:10px; margin:18px 0; }
+  .signs li{ margin:0; }
+  .signs a{ display:flex; gap:12px; align-items:center; min-height:64px; padding:8px 12px; border:1px solid var(--line); border-radius:8px; text-decoration:none; color:var(--stone); }
+  .signs a:hover{ border-color:var(--gold); }
+  .signs svg{ width:66px; flex:0 0 auto; }
+  .signs small{ color:var(--teal); font-size:14px; line-height:1.35; display:inline-block; }
+  input[type="date"]{ background:#15130f; color:var(--stone); border:1px solid var(--dim); border-radius:6px; padding:10px; font:inherit; color-scheme:dark; margin-top:6px; }
+  .cross a{ text-decoration:none; }
+  .prevnext{ display:flex; justify-content:space-between; gap:12px; margin:34px 0 0; padding-top:14px; border-top:1px solid var(--line); font-size:15px; }
